@@ -1,27 +1,26 @@
-# Explainable Deep Learning for Intrusion Detection Using Edge-IIoTset
+# Explainable-IIoT-IDS
 
-An analysis workspace for checking the Edge-IIoTset CSV, examining attack labels, and profiling features by attack type before developing explainable deep-learning intrusion detectors.
+Reproducible Google Colab notebooks for Edge-IIoTset binary intrusion detection, Logistic Regression, MLP, SHAP, permutation importance, and feature ablation.
 
 ## Structure
+- `notebooks/`: nine notebooks in execution order.
+- `data/`: placeholder for locally generated preprocessing arrays (not committed).
+- `results/`: placeholder for generated metrics and figures (not committed).
+- `models/`: trained models generated during execution (not committed).
 
-- `data/README.md` explains how to obtain and place the dataset.
-- `notebooks/01_dataset_exploration.ipynb` checks CSV record integrity.
-- `notebooks/02_data_quality_analysis.ipynb` summarizes binary and attack-type label distributions.
-- `notebooks/03_feature_analysis.ipynb` builds per-attack feature profiles in chunks.
-- `reports/` contains placeholder CSVs for the six planned analyses.
+## Dataset setup
+The original `DNN-EdgeIIoT-dataset.csv` is not included because it is large. Obtain it from the official Edge-IIoTset source and place it in the root of your Google Drive. Change `DATA_PATH` in the notebooks if needed.
 
-## Run in Google Colab
+## Execution order
+Run notebooks 01 through 09 in numerical order in Google Colab. Notebook 04 creates the arrays required by notebooks 05–09.
 
-The notebooks expect the dataset at:
+## Main settings
+- Target: `Attack_label` (0=Normal, 1=Attack).
+- `Attack_type` is retained for stratification and category-level analysis, not used as an input feature.
+- 18 numerical input features are explicitly listed in each notebook.
+- Split: original 70/15/15 stratified split, random seed 42.
+- Imputation: median; scaling: StandardScaler; both fitted on training only.
+- MLP: Dense(128, ReLU), Dense(64, ReLU), Dropout(0.3), Dense(1, sigmoid); Adam 0.001; batch size 1024; up to 50 epochs.
 
-```
-/content/drive/MyDrive/DNN-EdgeIIoT-dataset.csv
-```
-
-Mount Google Drive before running the code cells. Notebook 03 writes `reports/03_feature_class_profile.csv`; run it with the repository root as the notebook working directory.
-
-Notebook 03 reads 100,000 rows per chunk to limit memory use. The full dataset may take some time to process.
-
-## Dataset
-
-The CSV is not included in this repository. See `data/README.md` for the dataset source and citation details.
+## Important evaluation limitation
+The original split was later audited and identical feature vectors were found across partitions, including 73,562 test records with exact matches in training and three groups with conflicting labels. These notebooks reproduce the original workflow, not a group-separated evaluation. Report this limitation clearly; do not claim the original test set is fully independent.

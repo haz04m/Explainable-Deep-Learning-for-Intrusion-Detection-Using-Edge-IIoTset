@@ -1,6 +1,12 @@
+# Large/raw datasets and generated preprocessing arrays
+data/*.csv
+data/*.npy
+data/*.joblib
+models/*
+!models/.gitkeep
+*.keras
+*.h5
+*.pkl
 __pycache__/
 .ipynb_checkpoints/
-*.py[cod]
-.venv/
-data/*.csv
-data/raw/
+.DS_Store
