@@ -23,4 +23,4 @@ Run notebooks 01 through 09 in numerical order in Google Colab. Notebook 04 crea
 - MLP: Dense(128, ReLU), Dense(64, ReLU), Dropout(0.3), Dense(1, sigmoid); Adam 0.001; batch size 1024; up to 50 epochs.
 
 ## Important evaluation limitation
-The original split was later audited and identical feature vectors were found across partitions, including 73,562 test records with exact matches in training and three groups with conflicting labels. These notebooks reproduce the original workflow, not a group-separated evaluation. Report this limitation clearly; do not claim the original test set is fully independent.
+The original split was later audited and identical feature vectors were found across partitions, including 73,562 test records with exact matches in training and three groups with conflicting labels. These notebooks reproduce the original workflow.
